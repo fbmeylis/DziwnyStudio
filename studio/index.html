@@ -48,7 +48,7 @@ button.link{border:0;padding:4px 0;color:var(--teal);text-decoration:underline;t
 .screen{font-size:14px;margin:8px 0 0;padding:8px 11px;border-radius:9px;background:var(--bg)}
 .lang{font-size:13px;color:var(--soft);font-weight:600}.idea textarea{min-height:44px}
 .says{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.says.claude{border-color:var(--teal)}.says b{display:block;font-size:13px;color:var(--soft)}
-summary{cursor:pointer;font-weight:600;font-size:18px;margin:32px 0 10px}
+summary{cursor:pointer;font-weight:600;font-size:18px;margin:32px 0 10px}.fold summary{margin:0;font-size:16px}.fold[open] summary{margin-bottom:12px}.fold+.fold{margin-top:10px}
 @media(max-width:760px){header{padding:16px 16px 4px}main{padding:4px 16px 70px}.card{padding:16px}h2{margin:26px 0 8px}video{max-height:70vh}.langs{grid-template-columns:1fr;gap:16px}.review{grid-template-columns:1fr}.side{position:static;max-width:300px;margin:0 auto}.pick{grid-template-columns:1fr}}
 </style>
 </head>
@@ -124,7 +124,7 @@ function idea(v) {
 function suggestions(ideas) {
   const more = h("button", {onclick: () => press(more, async () => { await api("/api/suggest", {}); await tick(); }, "Choosing…")}, "Show 5 others");
   const left = S.choosing ? "" : S.stock > 0 ? `${S.stock} new idea${S.stock === 1 ? "" : "s"} in stock` : "The stock is empty, so earlier ideas come back. In the chat, say: more ideas";
-  return h("div", {className: "row between"}, h("h2", {}, ideas.length ? "Choose your next video" : "Ideas"),
+  return h("div", {className: "row between", style: "margin-bottom:12px"}, h("h2", {style: "margin-bottom:0"}, ideas.length ? "Choose your next video" : "Ideas"),
     h("div", {className: "row"}, h("span", {className: "soft"}, left), !S.choosing && (S.stock || S.videos.some(v => v.status === "earlier")) ? more : ""));
 }
 let past = false;
@@ -298,6 +298,12 @@ async function video(id) {
                 h("select", {id: "o" + i, "aria-label": "Clip source for scene " + (i + 1)}, h("option", {value: ""}, "Stock clip from Pixabay"), S.clips.concat(s.own && !S.clips.includes(s.own) ? [s.own] : []).map(c => h("option", {value: c, selected: c === s.own}, "Mine: " + c))), sw)));
           }), h("div", {className: "row gap"}, rebuild)),
         talk())));
+  if (app) document.querySelectorAll(".review > div:last-child > .card").forEach(c => {      // a phone shows one part at a time
+    const name = c.querySelector(":scope > h3");
+    if (!name || name.textContent.startsWith("Comments")) return;
+    const part = h("details", {className: c.className + " fold"}, h("summary", {}, name.textContent));
+    name.remove(); part.append(...c.childNodes); c.replaceWith(part);
+  });
 }
 
 /* ---------- Settings ---------- */

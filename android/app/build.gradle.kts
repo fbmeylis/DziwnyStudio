@@ -4,8 +4,8 @@ plugins {
     id("com.chaquo.python")
 }
 
-val abi = (findProperty("abi") ?: "arm64-v8a").toString()
-val build = (findProperty("build") ?: "1").toString().toInt()
+val abi = (findProperty("phoneAbi") ?: "arm64-v8a").toString()
+val number = (findProperty("number") ?: "1").toString().toInt()
 
 android {
     namespace = "com.fbmeylis.dziwnystudio"
@@ -14,8 +14,8 @@ android {
         applicationId = "com.fbmeylis.dziwnystudio"
         minSdk = 29
         targetSdk = 34
-        versionCode = build
-        versionName = "1.$build"
+        versionCode = number
+        versionName = "1.$number"
         ndk { abiFilters += abi }
     }
     buildTypes {

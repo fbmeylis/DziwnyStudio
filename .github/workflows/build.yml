@@ -39,7 +39,7 @@ jobs:
         with: {python-version: "3.13"}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: "8.9"}
-      - run: find android/ffmpeg/out && cd android && gradle --no-daemon assembleDebug -Pabi=x86_64
+      - run: find android/ffmpeg/out && cd android && gradle --no-daemon assembleDebug -PphoneAbi=x86_64
       - run: |
           sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
           pip install -q flask requests imageio-ffmpeg websocket-client
@@ -79,7 +79,7 @@ jobs:
         with: {python-version: "3.13"}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: "8.9"}
-      - run: cd android && gradle --no-daemon assembleRelease -Pbuild=${{ github.run_number }}
+      - run: cd android && gradle --no-daemon assembleRelease -Pnumber=${{ github.run_number }}
       # The signing key is private, so signing happens elsewhere. The unsigned file waits on a branch of its own.
       - run: |
           mkdir -p out && cp android/app/build/outputs/apk/release/app-release-unsigned.apk "out/DziwnyStudio-1.${{ github.run_number }}-unsigned.apk"
