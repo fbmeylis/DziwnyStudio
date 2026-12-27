@@ -1,0 +1,24 @@
+Performing Streamed Install
+Success
+    2 s  first start, five ideas on the page
+stock 13 phone True ['COWS have best friends', '3,000-year-old HONEY? Still edible', 'BLUETOOTH is really a Viking king', "Cats can't taste SWEETNESS", 'Lightning is hotter than the SUN']
+    2 s  page is shown
+pixabay_key Working
+eleven_key Working. Choose a voice below
+buffer_key Connected: YouTube (Dziwny Jest świat), Instagram (Dziwny Jest świat), TikTok (Dziwny Jest świat)
+    0 s  work has begun
+         15:33:06 working Preparing the clips
+         15:33:57 working Making the video
+         15:35:20 ready 
+  134 s  video finished with the screen off
+ready  34.9 s long
+background service is gone: True
+video 26.9 MB ['Duration: 00:00:34.91', '1080x1920', 'Audio: aac']
+social 26.9 MB ['Duration: 00:00:34.91', '1080x1920', 'Audio: aac']
+saved: total 26272
+-rwxrwx--- 1 u0_a183 media_rw 26895043 2026-12-27 15:35 Test wideo.mp4
+    6 s  sent to Buffer
+7 calls to the Buffer stand-in
+    1 s  second start
+same ideas within the hour: True 4
+ALL GOOD

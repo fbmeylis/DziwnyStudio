@@ -1,0 +1,58 @@
+ * Serving Flask app 'mock'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5999
+ * Running on http://10.0.140.192:5999
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [27/Dec/2026 15:32:36] "GET /feed HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:46] "GET /pixabay?q=bee+1798385566&video_type=film&safesearch=true&per_page=60&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:46] "GET /v1/voices HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:46] "GET /v1/shared-voices?language=pl&page_size=100 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:46] "POST /buffer HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:46] "POST /buffer HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:46] "GET /v1/voices/v1/settings HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "POST /v1/text-to-speech/v1/with-timestamps?output_format=mp3_44100_128 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=202987&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=168343&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=32386&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=39016&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=9519&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=39025&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=231301&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=48873&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=115543&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=134872&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=10839&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:49] "GET /pixabay?id=214736&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:50] "GET /pixabay?id=124869&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:50] "GET /pixabay?id=8501&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:50] "GET /pixabay?id=396526&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:50] "GET /pixabay?id=237248&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:32:50] "GET /pixabay?id=257851&key=good HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:04] "GET /clip/1 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:11] "GET /clip/1 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:18] "GET /clip/4 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:21] "GET /clip/4 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:24] "GET /clip/3 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:25] "GET /clip/1 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:28] "GET /clip/1 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:30] "GET /clip/3 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:31] "GET /clip/1 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:33] "GET /clip/4 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:35] "GET /clip/3 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:41] "GET /clip/2 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:44] "GET /clip/3 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:48] "GET /clip/5 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:49] "GET /clip/4 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:51] "GET /clip/2 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:33:53] "GET /clip/1 HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:35:50] "[35m[1mPOST /uploads HTTP/1.1[0m" 201 -
+127.0.0.1 - - [27/Dec/2026 15:35:50] "POST /buffer HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:35:52] "[35m[1mPOST /uploads HTTP/1.1[0m" 201 -
+127.0.0.1 - - [27/Dec/2026 15:35:52] "POST /buffer HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:35:53] "POST /buffer HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:35:54] "GET /log HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:36:13] "POST /buffer HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:36:13] "GET /feed HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 15:36:13] "POST /buffer HTTP/1.1" 200 -
