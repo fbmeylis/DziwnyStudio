@@ -71,6 +71,7 @@ say(adb("install", "-r", APK))
 adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
 adb("logcat", "-c")
 adb("forward", "tcp:5077", "tcp:5077")
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")     # the virtual phone's own home screen is slow
 launch()
 until("first start, five ideas on the page", lambda: len(ideas()) == 5, 240)
 s = get("/api/state")

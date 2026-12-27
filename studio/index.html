@@ -236,7 +236,7 @@ async function video(id) {
   const top = h("div", {className: "row between", style: "margin:10px 0 14px"}, back, del);
   // The ending differs: YouTube says subscribe, Instagram and TikTok say follow.
   const player = () => {
-    const film = h("video", {src: `/video/${id}.mp4?${d.version}`, controls: true, playsInline: true});
+    const film = h("video", {src: `/video/${id}.mp4?${d.version}`, poster: `/cover/${id}.jpg?${d.version}`, controls: true, playsInline: true});
     const keep = !app || !d.version ? "" : h("div", {className: "row", style: "margin-top:10px"}, [["Save to phone", "save"], ["Share", "share"]].map(([name, how]) => h("button", {className: "grow", style: "min-width:0", onclick: () => app[how](id, film.src.includes("/social/") ? "social" : "video", d.title)}, name)));
     if (!d.social) return [film, keep];
     const tab = (name, path) => h("button", {"aria-pressed": path === "video", onclick: e => { tabs.forEach(t => t.setAttribute("aria-pressed", t === e.target)); film.src = `/${path}/${id}.mp4?${d.version}`; }}, name);

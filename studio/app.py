@@ -16,6 +16,7 @@ from werkzeug.exceptions import HTTPException
 import buffer_api
 import config
 import footage
+import media
 import pipeline
 import voice
 from config import Problem
@@ -129,6 +130,15 @@ def suggest():
 @app.get("/video/<vid>.mp4")
 def play(vid):
     return send_file(pipeline.path_of(vid) / "video.mp4", conditional=True)
+
+
+@app.get("/cover/<vid>.jpg")
+def cover(vid):
+    """What the player shows before it plays: the moment that Instagram and TikTok use as the cover too."""
+    video, picture = pipeline.path_of(vid) / "video.mp4", pipeline.path_of(vid) / "cover.jpg"
+    if not picture.exists() or picture.stat().st_mtime < video.stat().st_mtime:
+        media.run(["-ss", "0.6", "-i", video, "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "4", picture], "Making the cover")
+    return send_file(picture)
 
 
 @app.get("/social/<vid>.mp4")
