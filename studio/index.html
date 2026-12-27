@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dziwny Studio</title>
+<style>
+:root{--bg:#f4efe2;--card:#fffdf7;--ink:#17323a;--soft:#5b7076;--line:#ddd3bd;--teal:#1d5c63;--teal-ink:#fffdf7;--sun:#ffd92e;--warn:#a33b1f;--warn-bg:#fbe6dc;--ok:#2c6e49;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1f24;--card:#172c33;--ink:#f1ead9;--soft:#a3b5b8;--line:#2b444c;--teal:#7fc4bf;--teal-ink:#0f1f24;--warn:#ffb59c;--warn-bg:#43261c;--ok:#8fd3a8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:22px 24px 6px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}h1 button{all:unset;cursor:pointer}
+h2{font-size:18px;margin:32px 0 10px}h3{font-size:15px;margin:0 0 6px}
+main{max-width:1080px;margin:0 auto;padding:8px 24px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+textarea,input[type=text],input[type=password],input[type=datetime-local],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+textarea{resize:vertical;min-height:64px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+button{font:inherit;font-weight:600;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 15px;cursor:pointer}
+button:hover{border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+button.link{border:0;padding:4px 0;color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.gap{margin-top:16px}.soft{color:var(--soft);font-size:14px}.grow{flex:1;min-width:200px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:9px;padding:10px 13px;margin:12px 0}
+.good-note{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);padding:13px 16px;margin-bottom:8px;font-weight:400}
+.item b{display:block;font-weight:600;overflow-wrap:anywhere}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line);flex:none}
+.dot.working,.dot.waiting,.dot.sending{background:var(--sun)}.dot.ready{background:var(--teal)}.dot.error{background:var(--warn)}.dot.sent{background:var(--ok)}
+@media(prefers-reduced-motion:no-preference){.dot.working,.dot.sending{animation:p 1.2s infinite alternate}@keyframes p{to{opacity:.3}}}
+.review{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:26px;align-items:start}
+.side{position:sticky;top:14px}video{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px;display:block}
+.scene{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.scene .num{font-weight:700;color:var(--teal);padding-top:9px}
+.pick{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px}
+.facts{margin:0;padding:0;list-style:none}.facts li{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.unsure{color:var(--warn);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{font-weight:400;border:1px solid var(--line);border-radius:20px;padding:5px 13px;margin:0;cursor:pointer}
+.key{padding:16px 0;border-top:1px solid var(--line)}.key:first-of-type{border-top:0;padding-top:0}
+.good{color:var(--ok);font-weight:600;font-size:14px}.check{font-weight:400;display:flex;gap:9px;align-items:flex-start;margin:10px 0}
+.check input{margin-top:5px}a{color:var(--teal)}
+.past{padding:9px 0;flex-wrap:nowrap}.past+.past{border-top:1px solid var(--line)}.past button{flex:none}
+.idea{margin-bottom:14px}.langs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:14px}.langs h3{font-size:17px;line-height:1.3;margin:2px 0 6px}.langs p{margin:0}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;padding:7px 8px;font-size:14px}.tabs button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.screen{font-size:14px;margin:8px 0 0;padding:8px 11px;border-radius:9px;background:var(--bg)}
+.lang{font-size:13px;color:var(--soft);font-weight:600}.idea textarea{min-height:44px}
+.says{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}.says.claude{border-color:var(--teal)}.says b{display:block;font-size:13px;color:var(--soft)}
+summary{cursor:pointer;font-weight:600;font-size:18px;margin:32px 0 10px}
+@media(max-width:760px){header{padding:16px 16px 4px}main{padding:4px 16px 70px}.card{padding:16px}h2{margin:26px 0 8px}video{max-height:70vh}.langs{grid-template-columns:1fr;gap:16px}.review{grid-template-columns:1fr}.side{position:static;max-width:300px;margin:0 auto}.pick{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1><button id="home">Dziwny Studio</button></h1><button id="gear">Settings</button></header>
+<main id="main"></main>
+<script>
+const $ = s => document.querySelector(s), main = $("#main");
+let S = null, view = {name: "home"}, shown = "";
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k in e && k !== "list" && k !== "for") e[k] = v; else e.setAttribute(k, v);
+  }
+  e.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
+  return e;
+}
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json", "X-Studio": "1"}, body: JSON.stringify(body)});
+  const d = await r.json().catch(() => ({error: "The app didn't answer properly. Restart it and try again."}));
+  if (!r.ok) throw new Error(d.error || "Something went wrong.");
+  return d;
+}
+// Runs a button's work once, and shows any problem right beside it.
+async function press(btn, work, busy) {
+  const old = btn.textContent, box = btn.closest(".card,.side,main");
+  box.querySelectorAll(".note.live").forEach(n => n.remove());
+  btn.disabled = true; if (busy) btn.textContent = busy;
+  try { await work(); }
+  catch (e) { const n = h("div", {className: "note live", role: "alert"}, e.message === "Failed to fetch" ? app ? "The app isn't ready. Close it and open it again." : "The app isn't running. Open it again on your Mac." : e.message); btn.parentElement.after(n); n.scrollIntoView({block: "nearest"}); }
+  btn.disabled = false; btn.textContent = old;
+}
+// In the Android app, Claude can't read what is saved here. So a comment opens the Claude app with the text ready to send.
+const app = window.Phone, tell = (what, text) => app && app.claude(`Dziwny Studio (phone), ${what}: ${text}`);
+const named = v => `"${v.title_en || v.title || v.source.slice(0, 80)}"` + (v.feed ? ` [${v.feed}]` : "");
+const go = (name, id) => { view = {name, id}; shown = ""; tick(true); scrollTo(0, 0); };
+$("#home").onclick = () => go("home"); $("#gear").onclick = () => go("settings");
+
+async function tick(now) {
+  try { S = await api("/api/state"); } catch (e) { if (now) main.replaceChildren(h("div", {className: "note"}, app ? "The app isn't ready. Close it and open it again." : "The app isn't running. Open it again on your Mac.")); return; }
+  if (view.name === "home") home();
+  else if (view.name === "settings") { if (shown !== "settings") settings(); }
+  else await video(view.id);
+}
+setInterval(() => tick(false), 2500);
+window.goBack = () => { if (view.name === "home") return false; go("home"); return true; };
+
+/* ---------- Comments ---------- */
+function comments(id, list, hint, about) {
+  const box = h("textarea", {rows: 2, placeholder: hint, "aria-label": "Your comment for Claude", "data-keep": "c" + id});
+  const send = h("button", {onclick: () => press(send, async () => { const text = box.value; await api("/api/comment", {id, text}); box.value = ""; drawn = shown = ""; tell(about || "a general wish", text); await tick(); }, "Sending…")}, app ? "Send to Claude" : "Send comment");
+  const open = list.length && list[list.length - 1].who === "you";
+  return h("div", {className: "card gap"}, h("h3", {}, "Comments for Claude"),
+    list.slice(-6).map(c => h("p", {className: "says " + c.who}, h("b", {}, c.who === "you" ? "You" : "Claude"), c.text)), box,
+    h("div", {className: "row", style: "margin-top:10px"}, send, h("span", {className: "soft"}, app ? "Opens Claude. Send the message there." : open ? "Saved. Now tell Claude in the chat: read my comments" : "")));
+}
+
+/* ---------- Home ---------- */
+const LABEL = {waiting: "Waiting", working: "Working", sending: "Sending to Buffer", ready: "Ready to review", error: "Needs attention", sent: "Sent to Buffer", script: app ? "Waiting for Claude. The change arrives here by itself" : "Waiting for Claude. In the chat, say: read my comments"};
+function idea(v) {
+  const box = h("textarea", {rows: 1, placeholder: "Comment for Claude (optional)", "aria-label": "Comment on this idea", "data-keep": "i" + v.id,
+    oninput: () => { go1.textContent = box.value.trim() ? "Send comment to Claude" : "Make this video"; }});
+  const go1 = h("button", {className: "main", onclick: () => press(go1, async () => { const text = box.value.trim(); if (app) app.canNotify(); await api(`/api/video/${v.id}/make`, {comment: text}); box.value = ""; if (text) tell("idea " + named(v) + ", change it like this and then make it", text); await tick(); })}, "Make this video");
+  const no = h("button", {onclick: () => press(no, async () => { await api(`/api/video/${v.id}/no`, {}); await tick(); })}, "Not for me");
+  const side = (lang, name, title, text) => h("section", {lang}, h("span", {className: "lang"}, name), h("h3", {}, title), h("p", {}, text));
+  return h("article", {className: "card idea"}, h("div", {className: "langs"}, side("tr", "Türkçe", v.title_tr, v.pitch_tr), side("en", "English", v.title_en, v.pitch_en)), box,
+    h("div", {className: "row", style: "margin-top:10px"}, go1, no, h("span", {className: "soft"}, v.links && v.links.length ? "Sources: " : "", (v.links || []).flatMap((u, i) => [i ? ", " : "", h("a", {href: u, target: "_blank", rel: "noopener noreferrer"}, new URL(u).hostname.replace("www.", ""))]))));
+}
+// Every start of the app shows five others. The button does the same without a restart.
+function suggestions(ideas) {
+  const more = h("button", {onclick: () => press(more, async () => { await api("/api/suggest", {}); await tick(); }, "Choosing…")}, "Show 5 others");
+  const left = S.choosing ? "" : S.stock > 0 ? `${S.stock} new idea${S.stock === 1 ? "" : "s"} in stock` : "The stock is empty, so earlier ideas come back. In the chat, say: more ideas";
+  return h("div", {className: "row between"}, h("h2", {}, ideas.length ? "Choose your next video" : "Ideas"),
+    h("div", {className: "row"}, h("span", {className: "soft"}, left), !S.choosing && (S.stock || S.videos.some(v => v.status === "earlier")) ? more : ""));
+}
+let past = false;
+function earlier() {
+  const some = S.videos.filter(v => v.status === "earlier").sort((a, b) => b.shown - a.shown);
+  if (!some.length) return "";
+  return h("details", {open: past, ontoggle: e => past = e.target.open}, h("summary", {}, `Earlier suggestions (${some.length})`), h("div", {className: "card"}, some.map(v => {
+    const back = h("button", {onclick: () => press(back, async () => { await api(`/api/video/${v.id}/back`, {}); await tick(); })}, "Bring back");
+    return h("div", {className: "row between past"}, h("span", {}, h("b", {lang: "tr"}, v.title_tr || v.title), h("br"), h("span", {className: "soft"}, v.title_en)), back); })));
+}
+function home() {
+  if (shown !== "home") {
+    shown = "home";
+    const src = h("textarea", {id: "src", rows: 3, placeholder: "https://…  or  why do cats knead blankets?"});
+    const wish = h("input", {type: "text", id: "wish", placeholder: "Optional: funnier, for kids, focus on the machine…"});
+    const add = h("button", {className: "main", onclick: () => press(add, async () => {
+      const clips = [...document.querySelectorAll("#clips input:checked")].map(i => i.value);
+      await api("/api/new", {source: src.value, notes: wish.value, clips});
+      src.value = wish.value = ""; document.querySelectorAll("#clips input").forEach(i => i.checked = false); tick();
+    }, "Adding…")}, "Add for Claude");
+    const pick = h("input", {type: "file", accept: "video/*", hidden: true, onchange: () => press(put, async () => { const f = new FormData(); f.append("clip", pick.files[0]);
+      const r = await fetch("/api/clip", {method: "POST", headers: {"X-Studio": "1"}, body: f}), d = await r.json(); pick.value = ""; if (!r.ok) throw new Error(d.error); await tick(); }, "Adding…")});
+    const put = h("button", {onclick: () => pick.click()}, "Add a clip from this phone");
+    const ask = h("button", {className: "main", onclick: () => press(ask, async () => { if (!src.value.trim()) throw new Error("Write a topic or paste a link first."); tell("make a new idea about this", src.value.trim()); src.value = ""; })}, "Send to Claude");
+    if (app) main.replaceChildren(h("div", {id: "todo"}), h("div", {id: "list"}),
+      h("details", {}, h("summary", {}, "I have my own topic or clips"), h("div", {className: "card"},
+        h("label", {for: "src"}, "Topic, link or article"), src, h("div", {className: "row", style: "margin:12px 0 0"}, ask, h("span", {className: "soft"}, "Opens Claude. The new idea then shows up here.")),
+        h("h3", {className: "gap", style: "margin-top:26px"}, "My clips"), h("p", {className: "soft", style: "margin:0 0 10px"}, "Use them in a video under Script and clips."), h("div", {id: "clips", className: "chips"}), h("div", {className: "row gap"}, put, pick))));
+    else main.replaceChildren(h("div", {id: "todo"}), h("div", {id: "list"}),
+      h("details", {}, h("summary", {}, "I have my own topic, link or clips"), h("div", {className: "card"},
+        h("label", {for: "src"}, "Paste a link, an article or a topic"), src,
+        h("p", {className: "soft", style: "margin:6px 0 14px"}, "Saved here for Claude. Then go to the chat and say \"write the scripts\"."),
+        h("label", {for: "wish"}, "Any wishes?"), wish,
+        h("div", {className: "row between", style: "margin:16px 0 6px"}, h("label", {style: "margin:0"}, "Use my own clips"),
+          h("button", {className: "link", onclick: () => api("/api/open/clips", {})}, "Open the My clips folder")),
+        h("div", {id: "clips", className: "chips"}),
+        h("div", {className: "row gap"}, add))));
+    drawn = "";
+  }
+  const missing = [["pixabay_key", "Pixabay"], ["eleven_key", "ElevenLabs"], ["buffer_key", "Buffer"]].filter(([k]) => !S.has[k]).map(x => x[1]);
+  const todo = !missing.length && S.has.eleven_key && !S.voice ? "Choose your ElevenLabs voice in Settings." : missing.length ? "Still to add in Settings: " + missing.join(", ") + "." : "";
+  const newer = update ? [h("div", {className: "note row between good-note"}, h("span", {}, "A new version of the app is ready."), h("a", {href: update}, "Download it"))] : [];
+  $("#todo").replaceChildren(...newer, ...(todo ? [h("div", {className: "note row between"}, h("span", {}, todo), h("button", {onclick: () => go("settings")}, "Open Settings"))] : []));
+  const key = JSON.stringify([S.videos, S.stock, S.clips, S.comments, S.choosing]);
+  if (key === drawn) return;
+  drawn = key;
+  const on = new Set([...document.querySelectorAll("#clips input:checked")].map(i => i.value));
+  $("#clips").replaceChildren(...(S.clips.length ? S.clips.map(c => h("label", {}, app ? "" : h("input", {type: "checkbox", value: c, checked: on.has(c)}), " " + c)) :
+    app ? [h("span", {className: "soft"}, "None yet. Only add clips that you filmed, or have a licence for.")] :
+    [h("span", {className: "soft"}, "The folder is empty. Put in clips that you filmed, or have a licence for, and they show up here.")]));
+  // What the person is typing stays when the list refreshes.
+  const typed = {}, was = document.activeElement && document.activeElement.dataset.keep;
+  document.querySelectorAll("#list [data-keep]").forEach(e => typed[e.dataset.keep] = e.value);
+  const ideas = S.videos.filter(v => v.status === "idea").sort((a, b) => (b.shown || b.created) - (a.shown || a.created));
+  const groups = [["To review", v => v.status === "ready" || v.status === "error"], ["Being made", v => ["waiting", "working", "sending"].includes(v.status)], ["Waiting for Claude", v => v.status === "script"]];
+  const rows = ([name, test]) => { const some = S.videos.filter(test);
+    return some.length ? [h("h2", {}, name), ...some.map(v => h("button", {className: "item", onclick: () => go("video", v.id)},
+      h("span", {className: "dot " + v.status}), h("span", {}, h("b", {}, v.title || v.source.slice(0, 90)), h("span", {className: "soft"}, (v.title_en ? v.title_en + " · " : "") + line(v)))))] : []; };
+  $("#list").replaceChildren(...groups.flatMap(rows),
+    suggestions(ideas),
+    ...(S.choosing ? [h("div", {className: "card soft"}, "Choosing five ideas for you…")] : ideas.length ? ideas.map(idea) : [h("div", {className: "card soft"}, "No ideas left. In your chat with Claude, say \"more ideas\" and they show up here.")]),
+    earlier(),
+    comments("", S.comments, "For example: more machines, fewer animals. Shorter videos."),
+    ...rows(["Sent to Buffer", v => v.status === "sent"]));
+  document.querySelectorAll("#list [data-keep]").forEach(e => { if (typed[e.dataset.keep]) { e.value = typed[e.dataset.keep]; e.dispatchEvent(new Event("input")); } if (was && e.dataset.keep === was) e.focus(); });
+}
+let drawn = "", update = null;
+if (app) fetch("https://api.github.com/repos/fbmeylis/DziwnyStudio/releases/latest").then(r => r.json()).then(d => {
+  const file = (d.assets || []).find(a => a.name.endsWith(".apk"));
+  if (file && +d.tag_name.split(".").pop() > app.version()) { update = file.browser_download_url; if (view.name === "home") tick(); }
+}).catch(() => {});
+const at = p => (p.when === "time" ? new Date(p.due).toLocaleString([], {dateStyle: "medium", timeStyle: "short"}) : p.when === "now" ? "sent straight away" : "next free slot") + (p.privacy === "public" ? "" : ", " + (p.privacy === "private" ? "only you can watch" : "only with the link")) + (p.remind ? ", you get a reminder in the Buffer app" : "");
+const sentLine = v => Object.values(v.posts || {}).map(p => p.site + ": " + at(p)).join(" · ");
+const line = v => (v.status === "working" || v.status === "sending" ? v.step + "…" : v.status === "error" ? v.error : v.status === "sent" ? sentLine(v) + (v.error ? " · " + v.error : "") : LABEL[v.status] + (v.seconds && v.status === "ready" ? " · " + Math.round(v.seconds) + " seconds" : "")) + (v.asks && v.status !== "script" ? " · Your comment is waiting for Claude" : "");
+
+/* ---------- One video ---------- */
+async function video(id) {
+  const v = S.videos.find(x => x.id === id);
+  if (!v) return go("home");
+  const key = id + v.status + v.error + v.step + v.asks;
+  if (key === shown) return;
+  const d = await api("/api/video/" + id);
+  if (view.id !== id) return;
+  shown = key;
+  const back = h("button", {className: "link", onclick: () => go("home")}, "Back to all videos");
+  const del = h("button", {className: "link", onclick: () => { if (del.dataset.sure) press(del, async () => { await api(`/api/video/${id}/delete`, {}); go("home"); }); else { del.dataset.sure = 1; del.textContent = "Press again to delete for good"; } }}, "Delete this video");
+  // Where, when and for whom it is published. Shown again on a sent video for the places it hasn't gone to yet.
+  const publish = () => {
+    const open = d.channels.filter(c => !c.done);
+    if (!open.length) return d.channels.length ? "" : h("div", {className: "card gap soft"}, "Connect Buffer in Settings to publish this video.");
+    const when = h("select", {id: "when", onchange: () => { due.hidden = when.value !== "time"; }}, h("option", {value: "time"}, "At a time I choose"), h("option", {value: "queue"}, "Next free slot in Buffer"), h("option", {value: "now"}, "Right now"));
+    const next = new Date(); next.setDate(next.getDate() + 1); next.setHours(18, 0, 0, 0);
+    const due = h("input", {type: "datetime-local", value: new Date(next - next.getTimezoneOffset() * 6e4).toISOString().slice(0, 16), "aria-label": "Date and time", style: "margin-top:8px"});
+    const boxes = open.map(c => h("input", {type: "checkbox", value: c.id, checked: !c.off, disabled: c.off, "data-site": c.service}));
+    const who = h("select", {id: "who", onchange: () => boxes.forEach((b, i) => { if (b.dataset.site === "youtube" || open[i].off) return; b.disabled = who.value !== "public"; b.checked = who.value === "public"; })},
+      h("option", {value: "public"}, "Everyone"), h("option", {value: "unlisted"}, "Only people with the link (YouTube only)"), h("option", {value: "private"}, "Only me, as a test (YouTube only)"));
+    const ok = h("button", {className: "main", style: "width:100%", onclick: () => press(ok, () => post("approve", {channels: boxes.filter(b => b.checked).map(b => b.value), when: when.value, privacy: who.value,
+      due: when.value === "time" && due.value ? new Date(due.value).toISOString() : ""})(), "Sending…")}, "Approve and send");
+    return h("div", {className: "card gap"}, h("label", {style: "margin:0"}, "Publish on"),
+      open.map((c, i) => h("label", {className: "check", style: "margin:7px 0"}, boxes[i], h("span", {}, h("b", {}, c.site), " " + c.name, c.off ? h("span", {className: "unsure"}, " (reconnect it in Buffer)") : c.remind ? h("span", {className: "soft"}, " (personal profile: Buffer reminds you to post it)") : ""))),
+      h("label", {for: "when", style: "margin-top:12px"}, "When"), when, due, open.some(c => c.service === "youtube") ? [h("label", {for: "who", style: "margin-top:12px"}, "Who can watch"), who] : "",
+      h("label", {className: "check", hidden: d.status === "sent"}, h("input", {type: "checkbox", id: "ai", checked: d.ai_label}), h("span", {}, "Add the AI label. Needed if a clip shows a realistic scene made with AI.")), h("div", {className: "row gap"}, ok));
+  };
+  const talk = () => comments(id, d.comments || [], "What should be different? For example: make the start funnier.", "video " + named(d));
+  const post = (action, extra) => async () => { await api(`/api/video/${id}/${action}`, {...edits(), ...extra}); shown = ""; await tick(); scrollTo(0, 0); };
+  const tr = (en, t) => en || t ? h("p", {className: "soft", style: "margin:5px 0 0"}, en, t ? h("span", {lang: "tr", style: "display:block"}, t) : "") : "";
+  const edits = () => $("#title") ? {title: $("#title").value, description: $("#desc").value, hashtags: $("#hash").value, instagram: {text: $("#t_instagram").value, hashtags: $("#h_instagram").value}, tiktok: {text: $("#t_tiktok").value, hashtags: $("#h_tiktok").value}, ai_label: $("#ai") ? $("#ai").checked : d.ai_label,
+    scenes: d.scenes.map((_, i) => ({text: $("#t" + i).value, search: $("#s" + i).value, own: $("#o" + i).value}))} : {};
+  const top = h("div", {className: "row between", style: "margin:10px 0 14px"}, back, del);
+  // The ending differs: YouTube says subscribe, Instagram and TikTok say follow.
+  const player = () => {
+    const film = h("video", {src: `/video/${id}.mp4?${d.version}`, controls: true, playsInline: true});
+    const keep = !app || !d.version ? "" : h("div", {className: "row", style: "margin-top:10px"}, [["Save to phone", "save"], ["Share", "share"]].map(([name, how]) => h("button", {className: "grow", style: "min-width:0", onclick: () => app[how](id, film.src.includes("/social/") ? "social" : "video", d.title)}, name)));
+    if (!d.social) return [film, keep];
+    const tab = (name, path) => h("button", {"aria-pressed": path === "video", onclick: e => { tabs.forEach(t => t.setAttribute("aria-pressed", t === e.target)); film.src = `/${path}/${id}.mp4?${d.version}`; }}, name);
+    const tabs = [tab("YouTube", "video"), tab("Instagram, TikTok", "social")];
+    return [h("div", {className: "tabs"}, tabs), film, keep];
+  };
+  const tags = list => (list || []).map(t => "#" + t).join(" ");
+  const place = (key, name) => { const p = d[key] || {};
+    return h("div", {className: "card gap"}, h("h3", {}, name), h("label", {for: "t_" + key}, "Text"), h("textarea", {id: "t_" + key, rows: 5, value: p.text || ""}), tr(p.en, p.tr),
+      h("label", {for: "h_" + key, className: "gap"}, "Hashtags (5 at most)"), h("input", {type: "text", id: "h_" + key, value: tags(p.hashtags)}),
+      p.text ? "" : h("p", {className: "soft", style: "margin:8px 0 0"}, "Empty: the YouTube title and description are used.")); };
+  const PART = {title: x => "headline \u201c" + x.lines.join(" ").replace(/\*/g, "") + "\u201d", quiz: x => "quiz \u201c" + x.question + "\u201d (" + x.options.map((o, i) => "ABCD"[i] + " " + o).join(", ") + "; right: " + "ABCD"[x.answer] + ")",
+    ask: x => "comment \u201c" + x.text + "\u201d" + (x.choices ? " (" + x.choices.join(", ") + ")" : ""), follow: () => "subscribe button", emoji: x => x.emoji, big: x => "\u201c" + (x.lines || [x.text]).join(" ").replace(/\*/g, "") + "\u201d", stamp: x => "stamp \u201c" + x.text + "\u201d", fact: x => "tag \u201c" + x.text + "\u201d"};
+  const screen = s => { const some = (s.show || []).filter(x => PART[x.type]); if (!some.length) return "";
+    const say = l => some.map(x => x[l]).filter(Boolean).join(" · ");
+    return h("div", {className: "screen"}, "On screen: " + some.map(x => PART[x.type](x)).join(" · "), tr(say("en"), say("tr"))); };
+
+  if (["waiting", "working", "sending"].includes(d.status))
+    return main.replaceChildren(top, h("div", {className: "card"}, h("div", {className: "row"}, h("span", {className: "dot " + d.status}), h("h3", {style: "margin:0"}, d.step + "…")),
+      h("p", {className: "soft"}, app ? "You can leave the app or lock the phone. It goes on, and you get a message when it's finished." : "You can close this page. The app keeps working as long as its window stays open.")));
+
+  if (d.status === "sent")
+    return main.replaceChildren(top, d.error ? h("div", {className: "note"}, d.error) : "", h("div", {className: "review"}, h("div", {className: "side"}, player(), publish()),
+      h("div", {}, h("div", {className: "card"}, h("h3", {}, d.title), Object.values(d.posts || {}).map(p => h("p", {className: "good", style: "margin:4px 0"}, p.site + ": " + at(p))), h("p", {style: "white-space:pre-wrap;overflow-wrap:anywhere"}, d.full_text),
+        h("a", {href: "https://publish.buffer.com", target: "_blank", rel: "noopener"}, "Open Buffer")), talk())));
+
+  if (d.status === "script" || d.status === "idea" || d.status === "no")
+    return main.replaceChildren(top, h("div", {className: "card"}, h("h3", {}, d.title || "New source"), h("p", {style: "white-space:pre-wrap;overflow-wrap:anywhere"}, d.title_en || d.source.slice(0, 1500)), d.notes ? h("p", {}, "Your wishes: " + d.notes) : "",
+      h("p", {className: "soft"}, app ? "Claude has your comment once you send the message in the Claude app. The new version then arrives and gets made by itself." : "Go to your chat with Claude and say \"read my comments\". The video then gets made by itself.")), talk());
+
+  const retry = h("button", {className: "main", onclick: () => press(retry, post("rebuild"), "Starting…")}, "Try again");
+  if (d.status === "error" && !d.scenes.length)
+    return main.replaceChildren(top, h("div", {className: "card"}, h("h3", {}, d.source.slice(0, 120)), h("div", {className: "note"}, d.error), h("div", {className: "row"}, retry)));
+
+  const rebuild = h("button", {onclick: () => press(rebuild, post("rebuild"), "Starting…")}, "Rebuild video");
+  const unsure = d.facts.filter(f => !f.sure).length;
+
+  main.replaceChildren(top, d.error ? h("div", {className: "note"}, d.error) : "",
+    d.test_voice ? h("div", {className: "note"}, "This is a draft with the Mac's test voice. Add your ElevenLabs voice in Settings, then press Rebuild video, to publish it.") : "",
+    d.other_voice && d.status === "ready" ? h("div", {className: "note"}, "This video still has " + (d.voice_name || "an earlier voice") + ". Press Rebuild video below to change it to " + d.other_voice + ".") : "",
+    h("div", {className: "review"},
+      h("div", {className: "side"},
+        d.version ? player() : h("div", {className: "card soft"}, "No video yet."),
+        d.version && d.status === "ready" ? publish() : h("div", {className: "gap row"}, h("input", {type: "checkbox", id: "ai", hidden: true, checked: d.ai_label}), retry)),
+      h("div", {},
+        h("div", {className: "card"}, h("h3", {}, "Check these facts"), h("p", {className: "soft", style: "margin:0 0 8px"}, unsure ? (unsure === 1 ? "One could not be confirmed. Check it, or take it out of the script." : `${unsure} could not be confirmed. Check them, or take them out of the script.`) : "Each one has a source. A quick look is still worth it."),
+          h("ul", {className: "facts"}, d.facts.map(f => h("li", {}, f.sure ? "" : h("span", {className: "unsure"}, "Not confirmed: "), f.claim, f.claim_tr ? h("span", {className: "soft", lang: "tr"}, " / " + f.claim_tr) : "", " ",
+            /^https?:\/\//.test(f.where) ? h("a", {href: f.where, target: "_blank", rel: "noopener noreferrer"}, "source") : h("span", {className: "soft"}, f.where))))),
+        h("div", {className: "card gap"}, h("h3", {}, "YouTube"), h("label", {for: "title"}, "Title"), h("input", {type: "text", id: "title", maxLength: 100, value: d.title}), tr(d.title_en, d.title_tr),
+          h("label", {for: "desc", className: "gap"}, "Description"), h("textarea", {id: "desc", rows: 6, value: d.description}), tr(d.description_en, d.description_tr),
+          h("label", {for: "hash", className: "gap"}, "Hashtags"), h("input", {type: "text", id: "hash", value: tags(d.hashtags)}),
+          h("p", {className: "soft", style: "margin:8px 0 0"}, "Clip credits and the source link are added to the description for you.")),
+        place("instagram", "Instagram"), place("tiktok", "TikTok"),
+        h("div", {className: "card gap"}, h("h3", {}, "Script and clips"), h("p", {className: "soft", style: "margin:0 0 6px"}, "Change what you like, then press Rebuild video. In a clip search, +bee means the clip must show a bee."),
+          d.scenes.map((s, i) => {
+            const sw = h("button", {onclick: () => press(sw, post("swap", {scene: i}), "Changing…")}, "Other clip");
+            return h("div", {className: "scene"}, h("span", {className: "num"}, i + 1), h("div", {}, h("textarea", {id: "t" + i, rows: 2, value: s.text, "aria-label": "Text of scene " + (i + 1)}), tr(s.en, s.tr), screen(s),
+              h("div", {className: "pick"}, h("input", {type: "text", id: "s" + i, value: s.search, "aria-label": "Stock clip search for scene " + (i + 1)}),
+                h("select", {id: "o" + i, "aria-label": "Clip source for scene " + (i + 1)}, h("option", {value: ""}, "Stock clip from Pixabay"), S.clips.concat(s.own && !S.clips.includes(s.own) ? [s.own] : []).map(c => h("option", {value: c, selected: c === s.own}, "Mine: " + c))), sw)));
+          }), h("div", {className: "row gap"}, rebuild)),
+        talk())));
+}
+
+/* ---------- Settings ---------- */
+const KEYS = [
+  ["eleven_key", "ElevenLabs", "The Polish voice. Starter plan or higher, so you may use it on YouTube.", "https://elevenlabs.io/app/settings/api-keys"],
+  ["pixabay_key", "Pixabay", "Free licensed stock clips. Log in, and your key is shown under Search Videos, next to the word key.", "https://pixabay.com/api/docs/"],
+  ["buffer_key", "Buffer", "Publishes to YouTube, Instagram and TikTok. Connected a new one in Buffer? Press Save and check, and it shows up here.", "https://publish.buffer.com/settings/api"]];
+function settings() {
+  shown = "settings";
+  const voiceBox = h("div", {className: "gap"});
+  const showVoices = list => {
+    const label = v => v.name + (v.about ? " (" + v.about + ")" : ""), one = v => h("option", {value: v.id, selected: v.id === S.settings.voice_id}, label(v));
+    const mine = list.filter(v => !v.owner), more = list.filter(v => v.owner), now = () => list.find(x => x.id === sel.value);
+    const sel = h("select", {id: "voice"}, mine.some(v => v.id === S.settings.voice_id) ? null : h("option", {value: ""}, "Choose a voice…"),
+      mine.length ? h("optgroup", {label: "In your account"}, mine.map(one)) : null, more.length ? h("optgroup", {label: "Polish voices from the ElevenLabs library"}, more.map(one)) : null);
+    let sound = null;
+    const hear = h("button", {onclick: () => { if (sound) sound.pause(); const v = now(); if (v && v.sample) { sound = new Audio(v.sample); sound.play(); } }}, "Listen");
+    const use = h("button", {className: "main", onclick: () => press(use, async () => { const v = now(); if (!v) throw new Error("Choose a voice first."); if (sound) sound.pause();
+      await api("/api/voice", {id: v.id, owner: v.owner, name: v.name}); S = await api("/api/state"); showVoices((await api("/api/check/eleven_key", {})).voices); }, "Saving…")}, "Use this voice");
+    voiceBox.replaceChildren(h("label", {for: "voice"}, "Polish voice"), h("div", {className: "row"}, h("div", {className: "grow"}, sel), hear, use),
+      h("p", {className: "soft"}, S.voice ? "In use now: " + S.voice + ". Videos already made keep their voice until you press Rebuild video." : "Listen to a few, then press Use this voice."));
+  };
+  const rows = KEYS.map(([k, name, why, url]) => {
+    const input = h("input", {type: "password", autocomplete: "off", onpaste: () => setTimeout(() => b.click(), 60), placeholder: S.has[k] ? "Saved. Paste a new key to replace it" : "Paste the key here", "aria-label": name + " key"});
+    const say = h("span", {className: "good"}, k === "buffer_key" && S.channel ? "Connected: " + S.channel : S.has[k] ? "Saved" : "");
+    const b = h("button", {onclick: () => press(b, async () => {
+      if (input.value.trim()) await api("/api/settings", {[k]: input.value});
+      input.value = ""; say.textContent = "";
+      const r = await api("/api/check/" + k, {}); say.textContent = r.text; S = await api("/api/state"); if (r.voices) showVoices(r.voices);
+    }, "Checking…")}, "Save and check");
+    return h("div", {className: "key"}, h("div", {className: "row between"}, h("h3", {}, name), h("a", {href: url, target: "_blank", rel: "noopener"}, "Get a key")),
+      h("p", {className: "soft", style: "margin:0 0 8px"}, why), h("div", {className: "row"}, h("div", {className: "grow"}, input), b, say), k === "eleven_key" ? voiceBox : null);
+  });
+  const set = c => api("/api/settings", c), s = S.settings;
+  main.replaceChildren(h("div", {style: "margin:10px 0 14px"}, h("button", {className: "link", onclick: () => go("home")}, "Back to all videos")),
+    h("div", {className: "card"}, rows, h("p", {className: "soft"}, app ? "Keys are stored only inside this app on your phone. The keys on your Mac work here too." : "Keys are stored only on this Mac, in settings.json next to the app.")),
+    h("div", {className: "card gap"},
+      h("label", {for: "speed"}, "How fast the voice speaks"), h("select", {id: "speed", style: "max-width:260px", onchange: e => set({voice_speed: e.target.value})},
+        [["1", "Normal"], ["1.06", "Slightly quicker"], ["1.12", "Quicker"], ["1.18", "Fast"]].map(([v, n]) => h("option", {value: v, selected: +v === +s.voice_speed}, n))),
+      h("p", {className: "soft", style: "margin:6px 0 0"}, "Used from the next video on. Press Rebuild video to change one that is already made."),
+      h("label", {className: "check"}, h("input", {type: "checkbox", checked: s.music, onchange: e => set({music: e.target.checked})}), h("span", {}, "Quiet music under the voice")),
+      app ? "" : h("div", {className: "row"}, h("span", {className: "soft"}, S.music ? S.music + (S.music === 1 ? " track" : " tracks") + " in the Music folder." : "The Music folder is empty, so the app uses its own three tracks."), h("button", {className: "link", onclick: () => api("/api/open/music", {})}, "Open the Music folder"))));
+  if (S.has.eleven_key) api("/api/check/eleven_key", {}).then(r => showVoices(r.voices)).catch(() => {});
+}
+tick(true);
+</script>
+</body>
+</html>

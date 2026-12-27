@@ -4,3 +4,7 @@ out/
 build/
 local.properties
 __pycache__/
+*.jks
+*.keystore
+*.apk
+settings.json
